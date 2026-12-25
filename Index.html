@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Maryam 🎂</title>
+
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+
+body {
+
+  min-height: 100vh;
+
+  background: radial-gradient(circle at top, #43151d, #16090d 75%);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-family: 'Poppins', sans-serif;
+
+  overflow-x: hidden;
+
+  padding: 25px 15px;
+
+  color: white;
+
+}
+
+
+.container {
+
+  width: 100%;
+
+  max-width: 470px;
+
+  text-align: center;
+
+}
+
+
+.intro {
+
+  margin-bottom: 40px;
+
+  transition: 0.5s;
+
+}
+
+
+.intro h1 {
+
+  font-family: 'Playfair Display', serif;
+
+  color: #ffe0b2;
+
+  font-size: 29px;
+
+  margin-bottom: 10px;
+
+}
+
+
+.intro p {
+
+  color: #e5bdc3;
+
+  font-size: 13px;
+
+}
+
+
+.envelope-area {
+
+  position: relative;
+
+  width: 300px;
+
+  height: 195px;
+
+  margin: auto;
+
+  perspective: 1000px;
+
+}
+
+
+.envelope {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #a91f35;
+
+  border-radius: 5px;
+
+  box-shadow: 0 15px 40px #0008;
+
+  overflow: visible;
+
+  z-index: 3;
+
+}
+
+
+.envelope::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(145deg, #d53b4e, #851529);
+
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+  z-index: 5;
+
+}
+
+
+.front {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #bb2940;
+
+  clip-path: polygon(0 100%, 0 0, 50% 65%, 100% 0, 100% 100%);
+
+  z-index: 4;
+
+}
+
+
+.flap {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background: #e34b5d;
+
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+
+  transform-origin: top;
+
+  transition: transform 0.8s ease;
+
+  z-index: 6;
+
+}
+
+
+.seal {
+
+  position: absolute;
+
+  top: 85px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: #e6b85c;
+
+  color: #7d1727;
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 22px;
+
+  z-index: 7;
+
+  box-shadow: 0 3px 10px #0005;
+
+}
+
+
+.paper {
+
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 10px;
+
+  transform: translateX(-50%);
+
+  width: 270px;
+
+  height: 0;
+
+  overflow: hidden;
+
+  background: #fffaf0;
+
+  color: #49313a;
+
+  border-radius: 5px;
+
+  z-index: 2;
+
+  transition: height 1.2s ease, bottom 1.2s ease;
+
+}
+
+
+.paper-content {
+
+  padding: 28px 20px;
+
+  text-align: center;
+
+}
+
+
+.paper h2 {
+
+  color: #a91f35;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 24px;
+
+  margin-bottom: 18px;
+
+}
+
+
+.paper p {
+
+  font-size: 13px;
+
+  line-height: 1.9;
+
+  margin-bottom: 15px;
+
+}
+
+
+.paper .signature {
+
+  margin-top: 30px;
+
+  color: #a91f35;
+
+  font-weight: 700;
+
+  font-size: 14px;
+
+}
+
+
+.open .flap {
+
+  transform: rotateX(180deg);
+
+  z-index: 1;
+
+}
+
+
+.open .paper {
+
+  height: 650px;
+
+  bottom: 65px;
+
+  z-index: 8;
+
+  overflow-y: auto;
+
+}
+
+
+.open .seal {
+
+  opacity: 0;
+
+  transition: 0.3s;
+
+}
+
+
+button {
+
+  margin-top: 55px;
+
+  border: 1px solid #e6b85c;
+
+  background: linear-gradient(135deg, #c32c44, #82182b);
+
+  color: white;
+
+  padding: 14px 30px;
+
+  border-radius: 30px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  box-shadow: 0 5px 20px #0005;
+
+}
+
+
+button:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 25px #e34b5d55;
+
+}
+
+
+.hint {
+
+  margin-top: 18px;
+
+  font-size: 11px;
+
+  color: #c99da5;
+
+}
+
+
+.confetti {
+
+  position: fixed;
+
+  top: -20px;
+
+  animation: fall linear forwards;
+
+  pointer-events: none;
+
+  z-index: 20;
+
+}
+
+
+@keyframes fall {
+
+  to {
+
+    transform: translateY(110vh) rotate(720deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+
+@media(max-width: 380px) {
+
+  .envelope-area {
+
+    transform: scale(.9);
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+  <div class="intro">
+
+    <h1>A Little Surprise For You 🎁</h1>
+
+    <p>Someone has a special birthday today...</p>
+
+  </div>
+
+
+  <div class="envelope-area" id="envelopeArea">
+
+
+    <div class="paper" id="paper">
+
+      <div class="paper-content">
+
+
+        <h2>Happy Birthday,<br>Maryam Sayed! 🎂</h2>
+
+
+        <p>
+
+          First of all, I hope your new year is filled with happiness,
+
+          success, beautiful moments, and everything your heart wishes for.
+
+        </p>
+
+
+        <p>
+
+          I just wanted to take a moment to wish you a wonderful birthday
+
+          and remind you that you're genuinely one of the kind people
+
+          who make the people around them feel appreciated.
+
+        </p>
+
+
+        <p>
+
+          May you always keep your beautiful spirit, your kindness,
+
+          your positive energy, and that lovely personality.
+
+          Never stop being the amazing person you are!
+
+        </p>
+
+
+        <p>
+
+          I wish you a year full of achievements, opportunities,
+
+          unforgettable memories, good health, and reasons to smile
+
+          every single day.
+
+        </p>
+
+
+        <p>
+
+          And of course, I wish you a lifetime supply of happiness,
+
+          delicious food, unlimited snacks, endless cups of tea,
+
+          and gifts that are actually worth the excitement! 😂
+
+        </p>
+
+
+        <p>
+
+          May all your wishes come true, may your days be lighter,
+
+          your worries fewer, and your celebrations bigger.
+
+          And hopefully, this year brings you a hundred reasons
+
+          to celebrate.
+
+        </p>
+
+
+        <p>
+
+          Also, don't forget that birthdays are serious business:
+
+          cake is mandatory, gifts are expected, and sharing food
+
+          is always appreciated. 😂🎁
+
+        </p>
+
+
+        <p>
+
+          Thank you for being a wonderful colleague and a genuinely
+
+          kind person. Wishing you nothing but the best today
+
+          and always.
+
+        </p>
+
+
+        <h2 style="font-size:21px;margin-top:25px;">
+
+          Have the best birthday ever! 🥳
+
+        </h2>
+
+
+        <p class="signature">
+
+          Best Wishes,<br>
+
+          Eng. Youssif Ahmed Ali Zayed
+
+        </p>
+
+
+        <p style="font-size:20px;margin-top:20px;">
+
+          🎂 🎁 ❤️
+
+        </p>
+
+
+      </div>
+
+    </div>
+
+
+    <div class="envelope">
+
+      <div class="front"></div>
+
+      <div class="flap"></div>
+
+      <div class="seal">♥</div>
+
+    </div>
+
+
+  </div>
+
+
+  <button id="openBtn" onclick="openLetter()">
+
+    Open Your Birthday Surprise 💌
+
+  </button>
+
+
+  <div class="hint" id="hint">
+
+    A little click, a little surprise... ✨
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+let opened = false;
+
+
+function openLetter() {
+
+  if (opened) return;
+
+
+  opened = true;
+
+
+  document.getElementById('envelopeArea')
+
+    .classList.add('open');
+
+
+  document.getElementById('openBtn').style.display = 'none';
+
+
+  document.getElementById('hint').textContent =
+
+    'A special wish, just for your special day ✨';
+
+
+  document.querySelector('.intro').style.opacity = '0.7';
+
+
+  createConfetti();
+
+}
+
+
+function createConfetti() {
+
+  const symbols = ['❤️', '✨', '🎉', '🎂', '🌸', '🎁'];
+
+
+  for (let i = 0; i < 45; i++) {
+
+    const item = document.createElement('div');
+
+
+    item.className = 'confetti';
+
+    item.textContent =
+
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+
+    item.style.left = Math.random() * 100 + 'vw';
+
+    item.style.animationDuration =
+
+      (3 + Math.random() * 4) + 's';
+
+
+    item.style.fontSize =
+
+      (12 + Math.random() * 17) + 'px';
+
+
+    document.body.appendChild(item);
+
+
+    setTimeout(() => item.remove(), 7000);
+
+  }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+
